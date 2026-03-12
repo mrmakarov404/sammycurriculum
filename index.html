@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Currículo Online // Samya Araújo</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0f1e2a;
+            --bg-light: #162a38;
+            --accent: #f2836b;
+            --accent-bright: #f7a08e;
+            --teal: #5ec4b6;
+            --teal-dark: #3a9e90;
+            --text: #e8f0f2;
+            --text-muted: #8fb0be;
+            --border: rgba(94,196,182,.2);
+            --serif: 'DM Serif Display', Georgia, serif;
+            --body: 'Outfit', sans-serif;
+            --elegant: 'Cormorant Garamond', Georgia, serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--body);
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9998; opacity: .4;
+        }
+
+        /* LOADER */
+        .loader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--bg);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+            transition: opacity .7s ease, visibility .7s ease;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-text { font-family: var(--serif); font-size: 1.2rem; color: var(--teal); letter-spacing: .1em; animation: pulse 1.2s ease infinite alternate; }
+        @keyframes pulse { from { opacity: .4; } to { opacity: 1; } }
+        .loader-bar { width: 140px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+        .loader-bar::after { content: ''; display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent)); animation: load 1.4s ease forwards; }
+        @keyframes load { to { width: 100%; } }
+
+        /* ── CAT CHARACTER ── */
+        #character { position: fixed; z-index: 9997; pointer-events: none; }
+        .cat {
+            position: relative;
+            width: 52px; height: 52px;
+        }
+        /* Body */
+        .cat-body {
+            position: absolute;
+            bottom: 6px; left: 50%; transform: translateX(-50%);
+            width: 34px; height: 24px;
+            background: #f5a623;
+            border-radius: 50% 50% 40% 40%;
+            z-index: 1;
+        }
+        /* Stripes */
+        .cat-body::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 6px;
+            width: 22px; height: 3px;
+            background: #d4891a;
+            border-radius: 2px;
+            box-shadow: 0 6px 0 #d4891a, 0 12px 0 #d4891a;
+            opacity: .5;
+        }
+        /* Head */
+        .cat-head {
+            position: absolute;
+            top: 4px; left: 50%; transform: translateX(-50%);
+            width: 28px; height: 24px;
+            background: #f5a623;
+            border-radius: 50% 50% 45% 45%;
+            z-index: 2;
+        }
+        /* Ears */
+        .cat-ear-l, .cat-ear-r {
+            position: absolute;
+            top: 0; width: 0; height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 12px solid #f5a623;
+            z-index: 3;
+        }
+        .cat-ear-l { left: 8px; transform: rotate(-8deg); }
+        .cat-ear-r { right: 8px; transform: rotate(8deg); }
+        /* Inner ears */
+        .cat-ear-l::after, .cat-ear-r::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: -4px;
+            width: 0; height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 7px solid #e8917a;
+        }
+        /* Eyes */
+        .cat-eyes {
+            position: absolute;
+            top: 13px; left: 50%; transform: translateX(-50%);
+            width: 18px; display: flex; justify-content: space-between;
+            z-index: 4;
+        }
+        .cat-eye {
+            width: 6px; height: 6px;
+            background: #2a1a0e;
+            border-radius: 50%;
+            position: relative;
+        }
+        /* Eye shine */
+        .cat-eye::after {
+            content: '';
+            position: absolute;
+            top: 1px; right: 1px;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+        }
+        /* Nose */
+        .cat-nose {
+            position: absolute;
+            top: 20px; left: 50%; transform: translateX(-50%);
+            width: 5px; height: 3px;
+            background: #e8917a;
+            border-radius: 50% 50% 40% 40%;
+            z-index: 4;
+        }
+        /* Mouth */
+        .cat-mouth-l, .cat-mouth-r {
+            position: absolute;
+            top: 22px;
+            width: 5px; height: 4px;
+            border-bottom: 1.5px solid #c97a5a;
+            z-index: 4;
+        }
+        .cat-mouth-l { left: 18px; border-radius: 0 0 0 50%; }
+        .cat-mouth-r { right: 18px; border-radius: 0 0 50% 0; }
+        /* Whiskers */
+        .cat-whisker {
+            position: absolute;
+            height: 1px;
+            background: #d4891a;
+            z-index: 4;
+            opacity: .6;
+        }
+        .cat-whisker-l1 { top: 20px; left: 2px; width: 12px; transform: rotate(-5deg); }
+        .cat-whisker-l2 { top: 23px; left: 1px; width: 13px; transform: rotate(5deg); }
+        .cat-whisker-r1 { top: 20px; right: 2px; width: 12px; transform: rotate(5deg); }
+        .cat-whisker-r2 { top: 23px; right: 1px; width: 13px; transform: rotate(-5deg); }
+        /* Front legs */
+        .cat-leg-fl, .cat-leg-fr {
+            position: absolute;
+            bottom: 0;
+            width: 7px; height: 10px;
+            background: #f5a623;
+            border-radius: 0 0 4px 4px;
+            z-index: 0;
+            transform-origin: top center;
+        }
+        .cat-leg-fl { left: 12px; }
+        .cat-leg-fr { right: 12px; }
+        /* Paws */
+        .cat-leg-fl::after, .cat-leg-fr::after,
+        .cat-leg-bl::after, .cat-leg-br::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 9px; height: 4px;
+            background: #f7c376;
+            border-radius: 0 0 5px 5px;
+        }
+        /* Back legs */
+        .cat-leg-bl, .cat-leg-br {
+            position: absolute;
+            bottom: 0;
+            width: 8px; height: 10px;
+            background: #e89a1e;
+            border-radius: 0 0 4px 4px;
+            z-index: 0;
+            transform-origin: top center;
+        }
+        .cat-leg-bl { left: 8px; }
+        .cat-leg-br { right: 8px; }
+        /* Tail */
+        .cat-tail {
+            position: absolute;
+            bottom: 14px; right: -8px;
+            width: 20px; height: 6px;
+            background: #f5a623;
+            border-radius: 0 10px 10px 0;
+            z-index: 0;
+            transform-origin: left center;
+            animation: tailIdle 2s ease infinite;
+        }
+        .cat-tail::after {
+            content: '';
+            position: absolute;
+            right: -6px; top: -3px;
+            width: 8px; height: 12px;
+            background: #f5a623;
+            border-radius: 0 8px 8px 0;
+            transform: rotate(20deg);
+        }
+        @keyframes tailIdle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        /* Walking */
+        #character.walking .cat-leg-fl { animation: walkFL .3s ease infinite; }
+        #character.walking .cat-leg-fr { animation: walkFR .3s ease infinite; }
+        #character.walking .cat-leg-bl { animation: walkFR .3s ease infinite; }
+        #character.walking .cat-leg-br { animation: walkFL .3s ease infinite; }
+        #character.walking .cat { animation: catBounce .3s ease infinite; }
+        #character.walking .cat-tail { animation: tailWalk .3s ease infinite !important; }
+
+        @keyframes walkFL { 0%,100% { transform: rotate(-15deg); } 50% { transform: rotate(15deg); } }
+        @keyframes walkFR { 0%,100% { transform: rotate(15deg); } 50% { transform: rotate(-15deg); } }
+        @keyframes catBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes tailWalk { 0%,100% { transform: rotate(-20deg); } 50% { transform: rotate(25deg); } }
+
+        #character.facing-left .cat { transform: scaleX(-1); }
+
+        /* Idle blink */
+        #character:not(.walking) .cat-eye {
+            animation: blink 3s ease infinite;
+        }
+        @keyframes blink {
+            0%, 90%, 100% { height: 6px; }
+            95% { height: 1px; }
+        }
+
+        /* PANELS */
+        .panels-container { display: flex; flex-wrap: nowrap; }
+        @media (min-width: 1024px) { .panels-container { height: 100vh; overflow: hidden; } }
+        @media (max-width: 1023px) { .panels-container { flex-direction: column; } }
+        .panel { position: relative; flex-shrink: 0; }
+        .deco { position: absolute; border-radius: 50%; pointer-events: none; opacity: .07; filter: blur(60px); }
+
+        /* HERO */
+        .panel-hero { min-width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .panel-hero .deco-1 { width: 500px; height: 500px; background: var(--teal); top: -100px; right: -100px; }
+        .panel-hero .deco-2 { width: 350px; height: 350px; background: var(--accent); bottom: -80px; left: -80px; }
+        .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; padding: 1.5rem; position: relative; z-index: 1; }
+        .hero-pretitle { font-family: var(--elegant); font-weight: 300; font-size: clamp(1rem, 2vw, 1.5rem); color: var(--text-muted); letter-spacing: .15em; text-transform: uppercase; opacity: 0; animation: fadeUp .8s ease .5s forwards; }
+        .hero-name { font-family: var(--serif); font-style: italic; color: var(--teal); font-size: clamp(3.5rem, 14vw, 18vh); line-height: .9; text-align: center; opacity: 0; animation: fadeUp .8s ease .7s forwards; }
+        .hero-subtitle { font-family: var(--elegant); font-weight: 400; font-size: clamp(1.1rem, 2.5vw, 1.8rem); color: var(--text-muted); text-align: center; max-width: 520px; line-height: 1.5; opacity: 0; animation: fadeUp .8s ease .9s forwards; }
+        .hero-subtitle strong { color: var(--accent); font-weight: 600; font-family: var(--body); }
+        .hero-contact { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: center; font-family: var(--body); font-size: .9rem; color: var(--text-muted); opacity: 0; animation: fadeUp .8s ease 1.1s forwards; }
+        .hero-contact a { color: var(--teal); text-decoration: none; transition: color .3s; }
+        .hero-contact a:hover { color: var(--accent); }
+        .scroll-hint { position: absolute; bottom: 2.5rem; display: flex; align-items: center; gap: .75rem; font-family: var(--elegant); font-weight: 300; font-size: .9rem; color: var(--text-muted); opacity: 0; animation: fadeIn 1s ease 1.6s forwards; }
+        .scroll-mouse { width: 20px; height: 32px; border: 2px solid var(--text-muted); border-radius: 11px; position: relative; }
+        .scroll-mouse::after { content: ''; width: 3px; height: 7px; background: var(--teal); border-radius: 2px; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); animation: scrollDot 1.8s ease infinite; }
+        @keyframes scrollDot { 0%,100% { opacity:1; transform: translateX(-50%) translateY(0); } 50% { opacity:.3; transform: translateX(-50%) translateY(8px); } }
+
+        /* OBJETIVO */
+        .panel-objetivo { min-width: 100vw; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 5rem 1.5rem; }
+        @media (min-width: 1024px) { .panel-objetivo { min-width: 55vw; padding: 5rem 5rem; } }
+        .objetivo-inner { max-width: 780px; display: flex; flex-direction: column; gap: 2.5rem; }
+        .section-label { font-family: var(--body); font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .2em; color: var(--accent); padding-bottom: .5rem; border-bottom: 1px solid var(--border); width: max-content; }
+        .objetivo-text { font-family: var(--elegant); font-size: clamp(1.2rem, 2.5vw, 1.75rem); line-height: 1.8; color: var(--text); padding-left: 1.5rem; border-left: 2px solid var(--teal); }
+        .objetivo-text em { color: var(--teal); font-style: italic; }
+
+        /* SKILLS */
+        .panel-skills { min-width: 100vw; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 5rem 1.5rem; background: var(--bg-light); }
+        @media (min-width: 1024px) { .panel-skills { min-width: 70vw; padding: 5rem 5rem; } }
+        .skills-inner { max-width: 1000px; width: 100%; display: flex; flex-direction: column; gap: 3.5rem; }
+        .skills-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+        @media (min-width: 768px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+        .skill-card { padding: 2rem; border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,.02); backdrop-filter: blur(8px); transition: border-color .4s, transform .4s; }
+        .skill-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+        .skill-card h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--teal); margin-bottom: 1rem; }
+        .skill-card .curso-info { font-family: var(--body); font-size: .8rem; color: var(--accent); margin-bottom: .8rem; }
+        .skill-card ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+        .skill-card li { font-family: var(--body); font-weight: 300; font-size: .95rem; color: var(--text-muted); padding-left: 1.2rem; position: relative; }
+        .skill-card li::before { content: ''; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+        .tags-wrap { display: flex; flex-wrap: wrap; gap: .6rem; }
+        .tag { font-family: var(--body); font-weight: 400; font-size: .8rem; border: 1px solid var(--border); border-radius: 999px; padding: .4rem 1rem; color: var(--text-muted); transition: border-color .3s, color .3s, background .3s; }
+        .tag:hover { border-color: var(--teal); color: var(--teal); background: rgba(94,196,182,.08); }
+
+        /* ESCOLARIDADE */
+        .panel-edu { min-width: 100vw; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 5rem 1.5rem; }
+        @media (min-width: 1024px) { .panel-edu { min-width: 50vw; padding: 5rem 5rem; } }
+        .edu-inner { max-width: 700px; display: flex; flex-direction: column; gap: 2.5rem; }
+        .edu-card { padding: 2rem; border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,.02); }
+        .edu-card h3 { font-family: var(--serif); font-size: 1.4rem; color: var(--text); margin-bottom: .5rem; }
+        .edu-card p { font-family: var(--elegant); font-size: 1.1rem; color: var(--text-muted); }
+        .edu-card .detail { margin-top: 1rem; font-family: var(--body); font-size: .85rem; color: var(--accent); letter-spacing: .05em; }
+
+        /* CONNECT */
+        .panel-connect { min-width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg-light); }
+        .panel-connect .deco-3 { width: 400px; height: 400px; background: var(--teal); top: -100px; left: -100px; }
+        .connect-inner { display: flex; flex-direction: column; align-items: center; gap: 3rem; padding: 1.5rem; text-align: center; position: relative; z-index: 1; }
+        .connect-pretitle { font-family: var(--elegant); font-weight: 300; font-size: clamp(1rem, 2vw, 1.4rem); color: var(--text-muted); letter-spacing: .1em; }
+        .connect-title { font-family: var(--serif); font-style: italic; font-size: clamp(3rem, 10vw, 9rem); line-height: .95; color: var(--text); transition: letter-spacing .7s ease; }
+        .connect-title:hover { letter-spacing: .12rem; }
+        .connect-title .accent { color: var(--teal); }
+        .divider { display: flex; align-items: center; gap: 1rem; max-width: 400px; width: 100%; }
+        .divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+        .divider span { font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 2vw, 1.6rem); color: var(--text-muted); }
+        .contact-info { display: flex; flex-direction: column; gap: .75rem; font-family: var(--body); font-size: 1rem; }
+        .contact-info a { color: var(--teal); text-decoration: none; transition: color .3s; }
+        .contact-info a:hover { color: var(--accent); }
+        .contact-info span { color: var(--text-muted); }
+        .info-extra { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .5rem; }
+        .info-tag { font-family: var(--body); font-size: .78rem; border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem; color: var(--text-muted); }
+
+        /* WHATSAPP CTA */
+        .whatsapp-btn {
+            display: inline-flex; align-items: center; gap: .75rem;
+            background: #25D366; color: #fff;
+            font-family: var(--body); font-weight: 600; font-size: 1rem;
+            padding: .85rem 2rem; border-radius: 999px; text-decoration: none;
+            transition: background .3s, transform .3s, box-shadow .3s;
+            box-shadow: 0 4px 20px rgba(37,211,102,.3);
+            margin-top: .5rem;
+        }
+        .whatsapp-btn:hover { background: #1eba59; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37,211,102,.45); }
+        .whatsapp-btn svg { flex-shrink: 0; }
+
+        /* WHATSAPP FLOATING */
+        .whatsapp-float {
+            position: fixed; bottom: 28px; right: 28px; z-index: 9996;
+            width: 60px; height: 60px; background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 18px rgba(37,211,102,.4);
+            transition: transform .3s, box-shadow .3s;
+            text-decoration: none;
+            animation: floatPulse 2s ease infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.55); }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+        @keyframes floatPulse {
+            0%, 100% { box-shadow: 0 4px 18px rgba(37,211,102,.4); }
+            50% { box-shadow: 0 4px 28px rgba(37,211,102,.6), 0 0 0 8px rgba(37,211,102,.1); }
+        }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-text">Samya Araújo</div>
+    <div class="loader-bar"></div>
+</div>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/5586994925383?text=Olá Samya! Vi seu currículo e gostaria de conversar." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- CAT -->
+<div id="character">
+    <div class="cat">
+        <div class="cat-ear-l"></div>
+        <div class="cat-ear-r"></div>
+        <div class="cat-head"></div>
+        <div class="cat-eyes">
+            <div class="cat-eye"></div>
+            <div class="cat-eye"></div>
+        </div>
+        <div class="cat-nose"></div>
+        <div class="cat-mouth-l"></div>
+        <div class="cat-mouth-r"></div>
+        <div class="cat-whisker cat-whisker-l1"></div>
+        <div class="cat-whisker cat-whisker-l2"></div>
+        <div class="cat-whisker cat-whisker-r1"></div>
+        <div class="cat-whisker cat-whisker-r2"></div>
+        <div class="cat-body"></div>
+        <div class="cat-tail"></div>
+        <div class="cat-leg-bl"></div>
+        <div class="cat-leg-br"></div>
+        <div class="cat-leg-fl"></div>
+        <div class="cat-leg-fr"></div>
+    </div>
+</div>
+
+<div class="panels-container" id="panels-container">
+    <!-- HERO -->
+    <section class="panel panel-hero">
+        <div class="deco deco-1"></div>
+        <div class="deco deco-2"></div>
+        <div class="hero-inner">
+            <div class="hero-pretitle">Jovem Aprendiz &bull; 19 anos</div>
+            <h1 class="hero-name">Samya<br>Araújo</h1>
+            <div class="hero-subtitle">Em busca da <strong>primeira oportunidade</strong> no mercado de trabalho, com dedicação, responsabilidade e vontade de aprender.</div>
+            <div class="hero-contact">
+                <span>Parnaíba – PI</span>
+                <span>&bull;</span>
+                <a href="tel:+5586994925383">(86) 99492-5383</a>
+                <span>&bull;</span>
+                <a href="mailto:samyaaraujo642@gmail.com">samyaaraujo642@gmail.com</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div class="scroll-mouse"></div>
+            <span>Role para ver mais</span>
+        </div>
+    </section>
+
+    <!-- OBJETIVO -->
+    <section class="panel panel-objetivo">
+        <div class="objetivo-inner">
+            <div class="section-label">Objetivo Profissional</div>
+            <div class="objetivo-text">Atuar como <em>Jovem Aprendiz</em>, buscando a primeira oportunidade no mercado de trabalho, com interesse em aprender, desenvolver habilidades profissionais e contribuir com responsabilidade, dedicação e compromisso.</div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="panel panel-skills">
+        <div class="skills-inner">
+            <div class="section-label">Qualificações & Habilidades</div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Informática Básica</h3>
+                    <div class="curso-info">Curso — 80 horas</div>
+                    <div class="tags-wrap">
+                        <span class="tag">Windows</span>
+                        <span class="tag">Microsoft Word</span>
+                        <span class="tag">Microsoft Excel</span>
+                        <span class="tag">Internet</span>
+                        <span class="tag">Ferramentas Digitais</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Habilidades Pessoais</h3>
+                    <ul>
+                        <li>Facilidade de aprendizado</li>
+                        <li>Organização e pontualidade</li>
+                        <li>Postura ética e respeitosa</li>
+                        <li>Boa comunicação e cordialidade</li>
+                        <li>Atenção aos detalhes</li>
+                        <li>Conhecimentos em tecnologia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESCOLARIDADE -->
+    <section class="panel panel-edu">
+        <div class="edu-inner">
+            <div class="section-label">Escolaridade</div>
+            <div class="edu-card">
+                <h3>Ensino Médio Completo</h3>
+                <p>CETI Ministro Petrônio Portela</p>
+                <div class="detail">Parnaíba / PI</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="panel panel-connect">
+        <div class="deco deco-3"></div>
+        <div class="connect-inner">
+            <div class="connect-pretitle">Disponível para oportunidades</div>
+            <div class="connect-title">Vamos <span class="accent">Conversar</span></div>
+            <div class="divider"><hr><span>contato</span><hr></div>
+            <div class="contact-info">
+                <a href="tel:+5586994925383">(86) 99492-5383</a>
+                <a href="mailto:samyaaraujo642@gmail.com">samyaaraujo642@gmail.com</a>
+                <span>Parnaíba – PI</span>
+            </div>
+            <a href="https://wa.me/5586994925383?text=Olá Samya! Vi seu currículo e gostaria de conversar." target="_blank" class="whatsapp-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Fale comigo no WhatsApp
+            </a>
+            <div class="info-extra">
+                <span class="info-tag">Total disponibilidade de horário</span>
+                <span class="info-tag">Interesse em crescimento profissional</span>
+                <span class="info-tag">Boa adaptação a rotinas e pressão</span>
+                <span class="info-tag">Disposição para novas funções</span>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1500);
+    });
+
+    if (window.innerWidth >= 1024) {
+        const container = document.getElementById('panels-container');
+        let scrollAmount = 0;
+        window.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            scrollAmount += e.deltaY * 1.2;
+            const maxScroll = container.scrollWidth - window.innerWidth;
+            scrollAmount = Math.max(0, Math.min(scrollAmount, maxScroll));
+            container.style.transform = `translateX(-${scrollAmount}px)`;
+            container.style.transition = 'transform .12s ease-out';
+        }, { passive: false });
+        let touchStart = 0;
+        window.addEventListener('touchstart', e => { touchStart = e.touches[0].clientX; });
+        window.addEventListener('touchmove', e => {
+            const diff = touchStart - e.touches[0].clientX;
+            scrollAmount += diff * 1.5;
+            const maxScroll = container.scrollWidth - window.innerWidth;
+            scrollAmount = Math.max(0, Math.min(scrollAmount, maxScroll));
+            container.style.transform = `translateX(-${scrollAmount}px)`;
+            container.style.transition = 'none';
+            touchStart = e.touches[0].clientX;
+        });
+    }
+
+    // CAT FOLLOWS MOUSE
+    const char = document.getElementById('character');
+    let charX = window.innerWidth / 2, charY = window.innerHeight - 80;
+    let mouseX = charX, mouseY = charY;
+    let isWalking = false, walkTimeout;
+    char.style.left = charX + 'px';
+    char.style.top = charY + 'px';
+
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+    function animateChar() {
+        const dx = mouseX - charX;
+        const dy = mouseY - charY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        charX += dx * 0.045;
+        charY += dy * 0.045;
+        char.style.left = (charX - 26) + 'px';
+        char.style.top = (charY - 52) + 'px';
+        if (dx < -2) char.classList.add('facing-left');
+        else if (dx > 2) char.classList.remove('facing-left');
+        if (dist > 6) {
+            if (!isWalking) { isWalking = true; char.classList.add('walking'); }
+            clearTimeout(walkTimeout);
+            walkTimeout = setTimeout(() => { isWalking = false; char.classList.remove('walking'); }, 180);
+        }
+        requestAnimationFrame(animateChar);
+    }
+    animateChar();
+</script>
+</body>
+</html>
